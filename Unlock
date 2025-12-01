@@ -1,0 +1,53 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "BaseToggleUI"
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+local button = Instance.new("TextButton")
+button.Name = "ToggleBaseButton"
+button.Size = UDim2.new(0, 220, 0, 60)
+button.Position = UDim2.new(0.5, -110, 0.85, 0)
+button.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+button.BorderSizePixel = 0
+button.TextColor3 = Color3.fromRGB(255, 255, 255)
+button.TextScaled = true
+button.Font = Enum.Font.GothamSemibold
+button.Text = "🔓 Unlock Base"
+button.Parent = screenGui
+button.AutoButtonColor = false
+button.Active = true
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 15)
+corner.Parent = button
+
+local function hover(on)
+    if on then
+        button.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+    else
+        button.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+    end
+end
+
+button.MouseEnter:Connect(function() hover(true) end)
+button.MouseLeave:Connect(function() hover(false) end)
+
+local remote = game:GetService("ReplicatedStorage")
+    :WaitForChild("Packages")
+    :WaitForChild("Net")
+    :WaitForChild("RE/PlotService/ToggleFriends")
+
+local locked = false
+
+button.MouseButton1Click:Connect(function()
+    remote:FireServer()
+
+    locked = not locked
+    if locked then
+        button.Text = "🔒 Lock Base"
+    else
+        button.Text = "🔓 Unlock Base"
+    end
+end)
